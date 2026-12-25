@@ -136,6 +136,10 @@ input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--gold
 [id^=p-]{cursor:pointer}
 @media(max-width:820px){.game header{gap:8px;padding-inline:12px}.game header .cn,.game .steps li:not(.on){display:none}.game .steps{margin-left:auto}.game section:has(.tabs){max-height:64%}.modes{grid-template-columns:1fr 1fr}.modes button{padding:12px 8px;align-content:start}.modes b{font-size:16px}.modes span{font-size:14px;line-height:1.35}.hero .intro{gap:10px;padding-bottom:16px}.bub{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.game *{animation:none!important}}
+.bub{max-width:min(440px,calc(100% - 20px));font-size:16px;line-height:1.4;padding:8px 14px 10px}.bub b{font-size:15px}.bub::after{left:calc(50% + var(--tx,0px));margin-left:-11px;width:22px;height:var(--th,16px);border:0;background:#c79a48;clip-path:polygon(0 0,100% 0,50% 100%)}
+.stage::after{background:radial-gradient(ellipse at 50% 45%,#0000 62%,#1c090899)}
+@media(min-width:900px){.game main:not(.big) section{padding-inline:max(16px,calc(50% - 570px))}.game main:not(.big) .list{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.game main:not(.big) .list>button{max-width:none}.game main:not(.big) section>.go{max-width:340px}.game main:not(.big) .tabs{width:min(620px,100%);justify-self:center}}
+@media(max-width:820px){.bub{font-size:15px;line-height:1.35;padding:6px 12px 8px}.game section:has(.tabs){max-height:54%}.game main:not(.big) .tabs svg,.game main:not(.big) section:has(.tabs)>.small,.game main:not(.big) .who svg{display:none}.game main:not(.big) section{gap:8px;padding-bottom:14px}.game main:not(.big) .list{gap:6px}.game main:not(.big) .list>button{font-size:15px;line-height:1.35;padding:9px 12px}.game main:not(.big) h2{font-size:18px}}
 </style></head><body><div id="app"></div>
 <script>
 // Các vai chơi. seq là thứ tự bước: brief (nhận vai), o0/o1 (cáo trạng), hoi (xét hỏi), r0.. (tình huống), form (đề nghị), end.
@@ -476,36 +480,56 @@ ${o.g?'<path d="M-18 7a8 7 0 1 0 16 0a8 7 0 1 0-16 0M2 7a8 7 0 1 0 16 0a8 7 0 1 
 <path class="mc" d="M-6 23Q0 ${w==='bc'?20:26} 6 23" stroke="#7a3a2a" stroke-width="2.2" fill="none"/><g class="mo"><ellipse cy="23" rx="7" ry="5.5" fill="#6a1c1a"/><path d="M-4.5 20.5h9" stroke="#fff" stroke-width="2.2"/></g>
 <path class="sw" d="M22-14q6 9 0 12-6-3 0-12" fill="#8fd0ef"/></g></g></g></g>`;
 const pic=w=>`<svg viewBox="-42 -42 84 84" aria-hidden="true">${man(0,0,1,C()[w]||FACE[w])}</svg>`;
-const desk=(x,y,w,h,t)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="#8c4c26"/><path d="M${x-8} ${y}h${w+16}v12h-${w+16}z" fill="#b8703f"/><path d="M${x} ${y+12}h${w}v7h-${w}z" fill="#0003"/><path d="M${x+14} ${y+32}h${w-28}v${h-46}h-${w-28}z" fill="none" stroke="#6b3618" stroke-width="3"/>${t?`<rect x="${x+w/2-62}" y="${y+(w>300?17:38)}" width="124" height="26" fill="#fff"/><text x="${x+w/2}" y="${y+(w>300?36:57)}" text-anchor="middle" font-size="16" font-weight="600" fill="#4a1512">${t}</text>`:''}`;
+const plate=(x,y,t,z=1)=>{const w=(t.length*8.6+20)*z;return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${24*z}" rx="2" fill="#fffaf0" stroke="#b98a3c" stroke-width="1.5"/><text x="${x}" y="${y+17.5*z}" text-anchor="middle" font-size="${15.5*z}" font-weight="600" fill="#4a1512">${t}</text>`};
+const desk=(x,y,w,h,t,z)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="#8c4c26"/><path d="M${x+12} ${y+24}h${w-24}v${h-36}h-${w-24}z" fill="none" stroke="#6b3618" stroke-width="3"/><path d="M${x-8} ${y}h${w+16}v12h-${w+16}z" fill="#b8703f"/><path d="M${x} ${y+12}h${w}v6h-${w}z" fill="#0003"/>${plate(x+w/2,y+h/2-6,t,z)}`;
+// Bục đứng có chấn song: bị cáo, bị hại, nhân chứng
+const rail=(x,y,w,h,t,z)=>`<path d="M${x-w/2} ${y}h${w}v${h}h-${w}z" fill="#7a4322"/><path d="${[...Array(7)].map((_,i)=>`M${x-w/2+w*(i+.5)/7} ${y+10}v${h-10}`).join('')}" stroke="#4a2611" stroke-width="5"/><path d="M${x-w/2-7} ${y-6}h${w+14}v12h-${w+14}z" fill="#c98a55"/><path d="M${x-w/2-4} ${y+h}h${w+8}v6h-${w+8}z" fill="#4a2611"/>${plate(x,y+h/2-8,t,z)}`;
+// Người dự khán nhìn từ phía sau
+const back=(x,y,s,h,c,f)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="hd" style="--t:${-x*37}ms"><path d="M-50 130Q-50 48-14 42H14Q50 48 50 130Z" fill="${c}"/><path d="M-10 26h20v22h-20z" fill="#b87f5c"/><ellipse cy="4" rx="28" ry="33" fill="${h}"/>${f?`<path d="M-28 4h56l3 44q-31 12-62 0z" fill="${h}"/>`:''}</g></g>`;
+const cop=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 122h26v98h-26zM4 122h26v98h-26z" fill="#20382a"/><path d="M-34 214h32v12h-32zM2 214h32v12h-32z" fill="#14100e"/></g>${man(x,y,s,{c:'#3b6b46',suit:1,hair:'#1c1412'})}<g transform="translate(${x} ${y}) scale(${s})"><path d="M-33-14Q-38-46 0-48 38-46 33-14 0-24-33-14Z" fill="#2f5839"/><path d="M-32-15Q0-25 32-15L28-8Q0-16-28-8Z" fill="#a3141c"/><circle cy="-31" r="5" fill="#ffd23f"/></g>`;
 const star=(x,y,r)=>`<path fill="#ffd23f" d="M${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.38:r;return(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')}Z"/>`;
-// Vị trí từng người: [x, y, tỉ lệ]. Bị hại và nhân chứng chỉ bước vào khi có lượt.
-const POS={h1:[385,140,.82],tp:[480,122,.95],h2:[575,140,.82],ksv:[150,218,.95],ls:[810,218,.95],bc:[480,302,1.05],bh:[648,330,1.12],nc:[312,330,1.12]};
+// Hai cách bày phòng xử: ngang cho máy tính, dọc cho điện thoại. pos: [x, y, tỉ lệ]; box: vùng luôn phải thấy trọn.
+const LY={
+wide:{cx:620,box:[20,-22,1200,692],floor:300,pos:{tp:[620,108,.95],h1:[500,122,.86],h2:[740,122,.86],ksv:[180,248,.95],ls:[1060,248,.95],bc:[620,418,1.05],nc:[380,432,1],bh:[860,432,1]},
+ bench:[400,196,440,104],kd:[74,338,212,96],ld:[954,338,212,96],dk:[[620,512,170,76],[380,532,136,70],[860,532,136,70]],z:1,cop:[322,176,.72],cl:[914,186,.74],cd:[858,250,112,68],cz:.8,
+ aud:[[110,662,.8],[215,656,.8],[325,664,.8],[430,658,.8],[810,658,.8],[915,664,.8],[1020,656,.8],[1130,662,.8],[50,752,.95],[180,744,.95],[310,752,.95],[440,746,.95],[800,746,.95],[930,752,.95],[1060,744,.95],[1190,752,.95]]},
+tall:{cx:280,box:[4,-14,552,702],floor:250,pos:{tp:[280,96,.86],h1:[178,108,.77],h2:[382,108,.77],ksv:[86,262,.8],ls:[474,262,.8],bc:[280,478,.92],nc:[104,502,.82],bh:[456,502,.82]},
+ bench:[104,176,352,82],kd:[14,338,144,68],ld:[402,338,144,68],dk:[[280,562,144,66],[104,584,118,58],[456,584,118,58]],z:.9,cop:[46,126,.56],cl:[512,128,.58],cd:[466,180,92,50],cz:.66,
+ aud:[[40,674,.62],[120,668,.62],[200,676,.62],[360,676,.62],[440,668,.62],[520,674,.62],[0,744,.75],[95,738,.75],[190,746,.75],[370,746,.75],[465,738,.75],[560,744,.75]]}};
+const lay=()=>innerWidth/innerHeight<.85?'tall':'wide';
 let LN=[],PL=null,CAM=null,SEEN={},tk=0,raf=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-function stage(who){const inR=S.v==='play'||S.v==='room',c=inR?C():CASES[0],R={c:'#1d1a22',robe:1,hair:'#1c1412'},key=S.v+S.i;
-if(SEEN.k!==key)SEEN={k:key};const all=S.v==='play'&&kd()==='hoi';
-const put=w=>{if(!inR||!(all||SEEN[w]||w===S.role||w===who||LN.some(l=>l[0]===w)))return'';const neu=!SEEN[w];SEEN[w]=1;return `<g class="${neu?w==='bh'?'inr':'inl':''}">${man(...POS[w],c[w],w)}</g>${(x=>`<path d="M${x-62} 436h124v84h-124z" fill="#7a4322"/><path d="M${x-68} 430h136v12h-136z" fill="#c98a55"/><path d="M${x-42} 442v78M${x-14} 442v78M${x+14} 442v78M${x+42} 442v78" stroke="#4a2611" stroke-width="5"/>`)(POS[w][0])}`};
-return `<div class="stage${LN.length?' tall':''}" id="stg" data-a="spk"><svg class="cam" id="cam" viewBox="0 0 960 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Phòng xử án: Hội đồng xét xử ở giữa, Viện kiểm sát bên trái, luật sư bên phải, bị cáo phía trước">
-<defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#c98a55"/><stop offset="1" stop-color="#9c5c31"/></linearGradient></defs>
-<rect x="-1400" y="-900" width="3760" height="902" fill="#c98a55"/><rect x="-1400" width="3760" height="460" fill="url(#w)"/>${[...Array(34)].map((_,i)=>`<path d="M${-1140+i*100}-900v1230" stroke="#8a4d28" stroke-width="3"/>`).join('')}
-<rect x="350" y="-900" width="260" height="1230" fill="#a3141c"/><path d="M350-900h22v1230h-22zM420-900h14v1230h-14zM526-900h14v1230h-14zM588-900h22v1230h-22z" fill="#0002"/>
-<circle cx="480" cy="52" r="38" fill="#ffd23f"/><circle cx="480" cy="52" r="32" fill="#c81d25"/>${star(480,52,22)}
-<path d="M-1400 330h3760v900h-3760z" fill="#5d3018"/><path d="M300 330h360l90 130H210z" fill="#7d1016"/>
-${man(...POS.h1,{c:'#e9e4da',suit:1,hair:'#8d8781',g:1},'h1')}${man(...POS.tp,R,'tp')}${man(...POS.h2,{c:'#3e6a78',suit:1,f:1,hair:'#2a1a14'},'h2')}
-${desk(320,212,320,122,'Chủ tọa')}
-${man(...POS.ksv,{c:'#24452f',suit:1,hair:'#1c1412'},'ksv')}${desk(50,308,200,120,'Kiểm sát viên')}
-${man(...POS.ls,{...R,robe:0,suit:1,f:1},'ls')}${desk(710,308,200,120,'Luật sư')}
-${man(...POS.bc,c.bc,'bc')}<path d="M400 400h160v60h-160z" fill="#7a4322"/><path d="M394 392h172v12h-172z" fill="#c98a55"/><path d="M420 404v56M450 404v56M480 404v56M510 404v56M540 404v56" stroke="#4a2611" stroke-width="5"/>
-${put('nc')}${put('bh')}${inR&&S.role?(([x,y])=>`<rect x="${x-27}" y="${y}" width="54" height="24" rx="4" fill="#ffd23f"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="16" font-weight="800" fill="#4a1512">Bạn</text>`)({tp:[480,184],h1:[385,186],ksv:[150,280],ls:[810,280],bc:[480,368],bh:[648,404],nc:[312,404]}[S.role]):''}</svg>${LN.length?'<div class="bub" id="bub" aria-hidden="true"></div><p class="sr" id="live" aria-live="polite"></p>':''}</div>`}
-// Máy quay: đổi viewBox để lia tới người đang nói
+function stage(who){const inR=S.v==='play'||S.v==='room',c=inR?C():CASES[0],R={c:'#1d1a22',robe:1,hair:'#1c1412'},m=lay(),Z=LY[m],P=Z.pos,x=Z.cx,f=Z.floor,w=m==='wide',AH=['#1c1412','#4a4340','#2a1a14','#8d8781','#3a2018'],AC=['#5b7fa6','#8b5a8c','#6d6d78','#3f6d5a','#9a5a2c','#46566b'],me=inR&&S.role&&P[S.role],b=w?130:104;
+return `<div class="stage" id="stg" data-a="spk"><svg class="cam" id="cam" data-l="${m}" viewBox="0 0 960 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Toàn cảnh phòng xử án: Hội đồng xét xử ở giữa phía trên, Kiểm sát viên bên trái, Luật sư và Thư ký bên phải, bị cáo đứng giữa phòng, nhân chứng và bị hại hai bên, người dự khán ngồi phía sau">
+<defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#d09560"/><stop offset="1" stop-color="#a5663a"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#7a4526"/><stop offset="1" stop-color="#4a2412"/></linearGradient></defs>
+<rect x="-2400" y="-1600" width="6000" height="1602" fill="#d09560"/><rect x="-2400" width="6000" height="${f}" fill="url(#w)"/><path d="${[...Array(51)].map((_,i)=>`M${x-2500+i*100}-1600V${f}`).join('')}" stroke="#925630" stroke-width="3"/><path d="M-2400 ${f-14}h6000v14h-6000z" fill="#6b3618"/>
+${w?[150,1090].map(q=>`<path d="M${q-62} 20h124v150h-124z" fill="#6b3618"/><path d="M${q-54} 28h50v64h-50zM${q+4} 28h50v64h-50zM${q-54} 98h50v64h-50zM${q+4} 98h50v64h-50z" fill="#cfe6ee"/><path d="M${q-54} 92L${q-10} 28h6v14L${q-40} 92zM${q+4} 162L${q+48} 98h6v14L${q+18} 162z" fill="#fff8"/>`).join(''):''}
+<path d="M${x-b}-1600h${2*b}V${f}h-${2*b}z" fill="#a3141c"/><path d="${[0,.3,.62,.9].map(q=>`M${x-b+q*2*b}-1600h16V${f}h-16z`).join('')}" fill="#0002"/><circle cx="${x}" cy="${w?26:22}" r="36" fill="#ffd23f"/><circle cx="${x}" cy="${w?26:22}" r="30" fill="#c81d25"/>${star(x,w?26:22,21)}
+<rect x="-2400" y="${f}" width="6000" height="1700" fill="url(#fl)"/><path d="${[...Array(31)].map((_,i)=>`M${x+(i-15)*90} ${f}L${x+(i-15)*260} ${f+900}`).join('')}" stroke="#0002" stroke-width="3"/>
+<path d="M${x-b} ${f}h${2*b}l${b*.9} 700H${x-b*1.9}z" fill="#7d1016"/><path d="M${x-b+12} ${f}h6l${-b*.82} 700h-8zM${x+b-18} ${f}h6l${b*.86} 700h-8z" fill="#d6a23f"/>
+<path d="M${Z.bench[0]-40} ${Z.bench[1]+Z.bench[3]}h${Z.bench[2]+80}v16H${Z.bench[0]-40}z" fill="#5a2c14"/><path d="M${Z.bench[0]-58} ${Z.bench[1]+Z.bench[3]+16}h${Z.bench[2]+116}v14H${Z.bench[0]-58}z" fill="#6f3a1c"/>
+${cop(...Z.cop)}${man(...Z.cl,{c:'#dfe6ee',suit:1,f:1,hair:'#2a1a14'})}${desk(...Z.cd,'Thư ký',Z.cz)}
+${man(...P.h1,{c:'#e9e4da',suit:1,hair:'#8d8781',g:1},'h1')}${man(...P.h2,{c:'#3e6a78',suit:1,f:1,hair:'#2a1a14'},'h2')}${man(...P.tp,R,'tp')}${desk(...Z.bench,'Hội đồng xét xử',Z.z)}
+${man(...P.ksv,{c:'#24452f',suit:1,hair:'#1c1412'},'ksv')}${desk(...Z.kd,'Kiểm sát viên',Z.z)}
+${man(...P.ls,{...R,robe:0,suit:1,f:1},'ls')}${desk(...Z.ld,'Luật sư',Z.z)}
+${['bc','nc','bh'].map((q,i)=>man(...P[q],c[q],q)+rail(...Z.dk[i],['Bị cáo','Nhân chứng','Bị hại'][i],Z.z)).join('')}
+${me?`<rect x="${me[0]-27}" y="${me[1]+me[2]*54}" width="54" height="24" rx="4" fill="#ffd23f"/><text x="${me[0]}" y="${me[1]+me[2]*54+18}" text-anchor="middle" font-size="16" font-weight="800" fill="#4a1512">Bạn</text>`:''}
+${Z.aud.map((q,i)=>back(...q,AH[i*3%5],AC[i*5%6],i%3===1)).join('')}</svg>${LN.length?'<div class="bub" id="bub" aria-hidden="true"></div><p class="sr" id="live" aria-live="polite"></p>':''}</div>`}
+// Máy quay: luôn thấy trọn phòng xử, chỉ co giãn nhẹ để chừa chỗ cho bong bóng
 function camTo(v,jump){cancelAnimationFrame(raf);const set=a=>document.getElementById('cam')?.setAttribute('viewBox',a.map(n=>n.toFixed(1)).join(' ')),from=CAM;
  if(!from||jump||still.matches){CAM=v;set(v);return}
  const t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/520),e=1-(1-p)**3;CAM=from.map((a,i)=>a+(v[i]-a)*e);set(CAM);if(p<1)raf=requestAnimationFrame(f)};set(from);raf=requestAnimationFrame(f)}
 function frame(jump){const el=document.getElementById('stg');if(!el)return;const l=PL?.L[PL.i],b=document.getElementById('bub'),W=el.clientWidth,H=el.clientHeight,big=app.querySelector('main.big'),
- T=app.querySelector('header,.hero h1')?.offsetHeight||0,P=big?0:app.querySelector('main>section,.intro')?.offsetHeight||0,free=Math.max(150,H-T-P);
- if(!l){const k=Math.min(1.7,Math.max(.42,free/470));camTo([480-W/2/k,232-(T+free/2)/k,W/k,H/k],jump);return}
- const [x,y,s]=POS[l[0]],hb=b.offsetHeight,k=Math.min(2.5,Math.max(.8,(free-hb-26)/(160*s))),top=T+Math.max(0,(free-hb-26-160*s*k)*.4),head=top+hb+26;
- b.style.top=top+'px';camTo([x-W/2/k,y-37*s-head/k,W/k,H/k],jump)}
+ T=app.querySelector('header,.hero h1')?.offsetHeight||0,P=big?0:app.querySelector('main>section,.intro')?.offsetHeight||0,free=Math.max(150,H-T-P+(P?26:0)),
+ Z=LY[lay()],[bx,by,bw,h0]=Z.box,bh=app.querySelector('.hero')?h0-70:h0,cx=bx+bw/2;let k=Math.min(W/bw,free/bh,1.7);
+ if(!l){camTo([cx-W/2/k,by-(T+(free-bh*k)/2)/k,W/k,H/k],jump);return}
+ const [x,y,s]=Z.pos[l[0]],hb=b.offsetHeight,hy=y-38*s-by,need=hb+20;
+ k=Math.max(Math.min(k,(free-need)/(bh-hy)),Math.min(k,W/bw*.72));
+ let Y0=Math.max(T+(free-bh*k)/2,T+need-hy*k),up=0;
+ // Màn hình dọc: câu dài che mặt Hội đồng xét xử thì dời lên khoảng tường trống, đuôi kéo dài xuống người nói
+ if(lay()==='tall'&&!['tp','h1','h2'].includes(l[0])&&hy*k-need<140*k){const k2=Math.min(W/bw,free/bh,(free-hb-10)/(bh-70));if(k2>=W/bw*.72){k=k2;Y0=Math.max(T+hb+10-70*k,T+(free-bh*k)/2);up=1}}
+ const top=up?Y0+70*k-hb-8:Y0+hy*k-need,sx=W/2+(x-cx)*k,half=b.offsetWidth/2,mid=Math.min(W-half-10,Math.max(half+10,sx+({ls:70,ksv:-70,nc:130,bh:-130}[l[0]]||0)));
+ b.style.left=mid+'px';b.style.setProperty('--tx',Math.max(20-half,Math.min(half-20,sx-mid))+'px');b.style.top=top+'px';b.style.setProperty('--th',Math.max(16,Y0+hy*k-top-hb-3)+'px');camTo([cx-W/2/k,by-Y0/k,W/k,H/k],jump)}
 // Phát từng câu thoại: người nói mấp máy miệng, chữ chạy dần trong bong bóng
 const plKey=()=>S.v+S.i+(S.st??'')+JSON.stringify(LN);
 const hud=()=>`${LN.length?btn('rep','Nghe lại','tl'):''}${btn('file','Hồ sơ','tl')}`;
@@ -526,7 +550,7 @@ function type(){clearTimeout(tk);const l=PL.L[PL.i],g=document.getElementById('p
  if(on){PL.n++;ink();tk=setTimeout(type,/[.!?…]/.test(l[1][PL.n-1])?170:/[,:;]/.test(l[1][PL.n-1])?90:24)}
  else if(PL.i<PL.L.length-1)tk=setTimeout(()=>{PL.i++;PL.n=0;line()},still.matches?2600:900)}
 function hush(){clearTimeout(tk);PL=null;LN=[]}
-addEventListener('resize',()=>frame(1));
+addEventListener('resize',()=>{const v=document.getElementById('cam');if(v&&v.dataset.l!==lay())draw();frame(1)});
 const NAME=w=>({ksv:'Đại diện Viện kiểm sát',ls:'Luật sư bào chữa',tp:'Thẩm phán chủ tọa',bc:'Bị cáo '+C().bc.n,bh:C().bh.n,nc:C().nc.n,h1:'Hội thẩm 1',h2:'Hội thẩm 2'})[w]+(S.v==='room'&&G?.seat[w]?' ('+(w===S.role&&N.mode==='net'?'bạn':esc(G.nm[G.seat[w]]||'Khách'))+')':S.v==='play'&&w===S.role?' (bạn)':'');
 const say=(w,t,m='')=>{LN.push([w,t,m]);return''};
 const btn=(a,t,c='go',v='')=>`<button id="b-${a}${v}" class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
