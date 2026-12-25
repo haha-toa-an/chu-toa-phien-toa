@@ -5,7 +5,7 @@
 <meta property="og:title" content="Chủ tọa phiên tòa">
 <meta property="og:description" content="Vào phòng xử án cùng bạn bè: ai khai thật, ai khai gian?">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:wght@700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#a3141c;--deep:#4a1512;--wood:#7a4322;--gold:#ffd23f;--paper:#fff;--ink:#241512;--soft:#f3e6dc;--line:#d9c2b2;--ok:#1d6b3a}
 *{box-sizing:border-box;min-width:0}
@@ -100,6 +100,42 @@ input[type=text]{font:inherit;font-weight:400;font-size:16px;width:100%;min-heig
 .vote{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vote b{flex:1 1 90px}@media(max-width:600px){.vote b{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.stage *,.roles *,.who *{animation:none!important;transition:none!important}}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.steps{margin:0}}
+/* ----- Giao diện nhập vai: cảnh phủ kín, giao diện nổi lên trên ----- */
+:root{color-scheme:dark;--red:#a3141c;--deep:#1c0908;--gold:#e8bf62;--ink:#f8ecd9;--paper:#2a110e;--soft:#3f1d18;--line:#6d4a2c;--dk:#2a110e}
+h1,h2,.who,.bub b,.steps .on{font-family:"Noto Serif",Georgia,serif}
+h1{font-size:clamp(34px,7vw,68px);font-weight:700;color:var(--gold);text-shadow:0 3px 0 #3a0d0a,0 0 28px #000a}h2{font-weight:700}
+.go,.alt,.modes button,.roles button,.cases li button,.list>button{border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 3px #1c0908,inset 0 0 0 4px #e8bf6255}
+.go{background:linear-gradient(#b81f27,#7d0f15)}.go:hover{background:linear-gradient(#d02b33,#93141b)}.alt{background:#351510f2}.alt:hover:not(:disabled){background:#5d241c}
+.small{color:#dcc3a4}.note{background:var(--soft)}.good{background:#143d27}.badn{background:#5a1a18}.score{color:var(--gold)}
+.fic{background:none;border:1px solid var(--line);border-radius:4px;font-weight:400}
+.panel,.cases li button,.roles button{background:var(--paper)}.panel{border:1px solid var(--line);border-radius:4px}
+.cases{background:var(--deep)}.cases li button:hover,.roles button:hover{background:#4a2019}.cases li em{color:var(--gold)}
+.modes{margin-inline:auto;width:100%}.modes button{background:#351510f2;text-align:center}.modes button:hover{background:#5d241c}
+.modes [aria-pressed=true],.seat[aria-pressed=true],.rank li:first-child,aside .pick{background:var(--gold);color:var(--dk)}.modes [aria-pressed=true]:hover,.seat[aria-pressed=true]:hover:not(:disabled){background:#f3d083}
+.roles [aria-pressed=true]{background:var(--red)}.roles [aria-pressed=true]:hover{background:#bf1d26}
+input[type=text]{background:#160706;border-color:#a88c5c;color:var(--ink)}#lerr{color:#ffb3a8}.rules b{color:var(--gold)}label:hover{background:var(--soft)}.bar i::before{background:var(--gold)}
+input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--gold)}:focus-visible{outline-color:#7cc4ff}
+.doc{background:#f6ead0;color:#2b1712;border:6px double #9a6b2c}.doc .small{color:#6a4b40}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
+.hero h1{position:relative;padding:22px 16px 0}.hero .intro{position:relative;width:100%;max-width:none;margin:0;justify-items:center;background:linear-gradient(#1c090800,#1c0908e8 26%,#1c0908);padding-top:54px}
+.hero .stage,.game .stage{position:absolute;inset:0;height:100%;min-height:0}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#0000 45%,#1c0908c0)}
+.game{position:fixed;inset:0;overflow:hidden;background:#9c5c31}
+.game header{position:absolute;inset:0 0 auto;z-index:4;background:linear-gradient(#1c0908f2,#1c0908b0 70%,#1c090800);padding-bottom:18px;flex-wrap:nowrap;font-size:15px}
+.game header button{white-space:nowrap;font-weight:600;font-size:15px}.game header .tl{border:1px solid var(--gold);border-radius:4px;background:#351510e0;padding:6px 14px}.game header .tl:hover{background:#5d241c}
+.game main{position:static;display:block;max-width:none;padding:0;margin:0}
+.game section{position:absolute;inset:auto 0 0;z-index:2;max-height:56%;overflow:auto;border-radius:0;gap:10px;background:linear-gradient(#1c090800,#1c0908d9 34px,#1c0908f2);padding:38px max(16px,calc(50% - 370px)) 20px;animation:up .3s ease-out}
+@keyframes up{from{translate:0 14px}}
+.game section>h2{text-align:center;text-wrap:balance}.game section>.small{text-align:center}.game section>.who{justify-content:center}.game section .list>button,.game section>.go,.game section>.alt{text-align:center;justify-self:center;width:100%;max-width:640px}
+.game section>.row{justify-content:center}.game .list>.seat{justify-content:space-between}
+.game .big section{inset:66px 0 14px;margin:auto;width:min(800px,calc(100% - 20px));height:fit-content;max-height:calc(100% - 80px);padding:22px;gap:14px;border:1px solid var(--gold);border-radius:4px;background:#2a110ef7;box-shadow:inset 0 0 0 4px #1c0908,inset 0 0 0 5px #e8bf6255,0 10px 40px #000a}
+#b-gstart{position:sticky;bottom:0;z-index:1}.game .playing{visibility:hidden}.game .playing .nm{visibility:visible}.game .playing :is(.good,.badn):not(.nm){visibility:hidden}
+.game aside{position:absolute;z-index:6;inset:0 0 0 auto;width:min(400px,100%);overflow:auto;border-radius:0;border-left:1px solid var(--gold);background:#2a110efa;box-shadow:-10px 0 40px #000a;animation:side .25s ease-out;padding-top:12px}
+.game aside[hidden]{display:none}.game aside .x{display:block;margin:0 0 12px auto}@keyframes side{from{translate:40px 0}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tabs button{display:grid;justify-items:center;text-align:center;gap:2px;padding:8px 6px;background:none;border-bottom:3px solid #0000;border-radius:0;font-size:14px;line-height:1.3;align-content:start}.tabs svg{width:52px;height:52px;border-radius:50%;background:#c98a55;border:2px solid var(--line)}.tabs [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.tabs [aria-pressed=true] svg{border-color:var(--gold)}
+.bub{background:#fffaf0;color:#2b1712;border-radius:8px;border:2px solid #b98a3c;font-size:18px;z-index:1}.bub::after{border-top-color:#b98a3c}.bub b{color:#a3141c;font-size:16px}
+[id^=p-]{cursor:pointer}
+@media(max-width:820px){.game header{gap:8px;padding-inline:12px}.game header .cn,.game .steps li:not(.on){display:none}.game .steps{margin-left:auto}.game section:has(.tabs){max-height:64%}.modes{grid-template-columns:1fr 1fr}.modes button{padding:12px 8px;align-content:start}.modes b{font-size:16px}.modes span{font-size:14px;line-height:1.35}.hero .intro{gap:10px;padding-bottom:16px}.bub{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.game *{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script>
 // Các vai chơi. seq là thứ tự bước: brief (nhận vai), o0/o1 (cáo trạng), hoi (xét hỏi), r0.. (tình huống), form (đề nghị), end.
@@ -447,8 +483,8 @@ const POS={h1:[385,140,.82],tp:[480,122,.95],h2:[575,140,.82],ksv:[150,218,.95],
 let LN=[],PL=null,CAM=null,SEEN={},tk=0,raf=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 function stage(who){const inR=S.v==='play'||S.v==='room',c=inR?C():CASES[0],R={c:'#1d1a22',robe:1,hair:'#1c1412'},key=S.v+S.i;
-if(SEEN.k!==key)SEEN={k:key};
-const put=w=>{if(!inR||!(SEEN[w]||w===S.role||w===who||LN.some(l=>l[0]===w)))return'';const neu=!SEEN[w];SEEN[w]=1;return `<g class="${neu?w==='bh'?'inr':'inl':''}">${man(...POS[w],c[w],w)}</g>`};
+if(SEEN.k!==key)SEEN={k:key};const all=S.v==='play'&&kd()==='hoi';
+const put=w=>{if(!inR||!(all||SEEN[w]||w===S.role||w===who||LN.some(l=>l[0]===w)))return'';const neu=!SEEN[w];SEEN[w]=1;return `<g class="${neu?w==='bh'?'inr':'inl':''}">${man(...POS[w],c[w],w)}</g>${(x=>`<path d="M${x-62} 436h124v84h-124z" fill="#7a4322"/><path d="M${x-68} 430h136v12h-136z" fill="#c98a55"/><path d="M${x-42} 442v78M${x-14} 442v78M${x+14} 442v78M${x+42} 442v78" stroke="#4a2611" stroke-width="5"/>`)(POS[w][0])}`};
 return `<div class="stage${LN.length?' tall':''}" id="stg" data-a="spk"><svg class="cam" id="cam" viewBox="0 0 960 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Phòng xử án: Hội đồng xét xử ở giữa, Viện kiểm sát bên trái, luật sư bên phải, bị cáo phía trước">
 <defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#c98a55"/><stop offset="1" stop-color="#9c5c31"/></linearGradient></defs>
 <rect x="-1400" y="-900" width="3760" height="902" fill="#c98a55"/><rect x="-1400" width="3760" height="460" fill="url(#w)"/>${[...Array(34)].map((_,i)=>`<path d="M${-1140+i*100}-900v1230" stroke="#8a4d28" stroke-width="3"/>`).join('')}
@@ -460,19 +496,23 @@ ${desk(320,212,320,122,'Chủ tọa')}
 ${man(...POS.ksv,{c:'#24452f',suit:1,hair:'#1c1412'},'ksv')}${desk(50,308,200,120,'Kiểm sát viên')}
 ${man(...POS.ls,{...R,robe:0,suit:1,f:1},'ls')}${desk(710,308,200,120,'Luật sư')}
 ${man(...POS.bc,c.bc,'bc')}<path d="M400 400h160v60h-160z" fill="#7a4322"/><path d="M394 392h172v12h-172z" fill="#c98a55"/><path d="M420 404v56M450 404v56M480 404v56M510 404v56M540 404v56" stroke="#4a2611" stroke-width="5"/>
-${put('nc')}${put('bh')}${inR&&S.role?(([x,y])=>`<rect x="${x-27}" y="${y}" width="54" height="24" rx="4" fill="#ffd23f"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="16" font-weight="800" fill="#4a1512">Bạn</text>`)({tp:[480,184],h1:[385,186],ksv:[150,280],ls:[810,280],bc:[480,368],bh:[648,434],nc:[312,434]}[S.role]):''}</svg>${LN.length?'<div class="bub" id="bub" aria-hidden="true"></div><p class="sr" id="live" aria-live="polite"></p><button id="b-rep" class="rep" data-a="rep">Nghe lại</button>':''}</div>`}
+${put('nc')}${put('bh')}${inR&&S.role?(([x,y])=>`<rect x="${x-27}" y="${y}" width="54" height="24" rx="4" fill="#ffd23f"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="16" font-weight="800" fill="#4a1512">Bạn</text>`)({tp:[480,184],h1:[385,186],ksv:[150,280],ls:[810,280],bc:[480,368],bh:[648,404],nc:[312,404]}[S.role]):''}</svg>${LN.length?'<div class="bub" id="bub" aria-hidden="true"></div><p class="sr" id="live" aria-live="polite"></p>':''}</div>`}
 // Máy quay: đổi viewBox để lia tới người đang nói
 function camTo(v,jump){cancelAnimationFrame(raf);const set=a=>document.getElementById('cam')?.setAttribute('viewBox',a.map(n=>n.toFixed(1)).join(' ')),from=CAM;
  if(!from||jump||still.matches){CAM=v;set(v);return}
  const t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/520),e=1-(1-p)**3;CAM=from.map((a,i)=>a+(v[i]-a)*e);set(CAM);if(p<1)raf=requestAnimationFrame(f)};set(from);raf=requestAnimationFrame(f)}
-function frame(jump){const el=document.getElementById('stg');if(!el)return;const l=PL?.L[PL.i],b=document.getElementById('bub');el.style.height='';let W=el.clientWidth,H=el.clientHeight;
- if(!l){const k=Math.min(W/960,H/460);camTo([480-W/2/k,460-H/k,W/k,H/k],jump);return}
- const [x,y,s]=POS[l[0]],hb=b.offsetHeight,head=Math.max(hb+30,H*.34);let k=Math.min(2.1,(H-head)/(168*s));
- if(k<.85){k=.85;H=Math.ceil(head+168*s*k);el.style.height=H+'px'}
- b.style.top=head-22-hb+'px';camTo([x-W/2/k,y-37*s-head/k,W/k,H/k],jump)}
+function frame(jump){const el=document.getElementById('stg');if(!el)return;const l=PL?.L[PL.i],b=document.getElementById('bub'),W=el.clientWidth,H=el.clientHeight,big=app.querySelector('main.big'),
+ T=app.querySelector('header,.hero h1')?.offsetHeight||0,P=big?0:app.querySelector('main>section,.intro')?.offsetHeight||0,free=Math.max(150,H-T-P);
+ if(!l){const k=Math.min(1.7,Math.max(.42,free/470));camTo([480-W/2/k,232-(T+free/2)/k,W/k,H/k],jump);return}
+ const [x,y,s]=POS[l[0]],hb=b.offsetHeight,k=Math.min(2.5,Math.max(.8,(free-hb-26)/(160*s))),top=T+Math.max(0,(free-hb-26-160*s*k)*.4),head=top+hb+26;
+ b.style.top=top+'px';camTo([x-W/2/k,y-37*s-head/k,W/k,H/k],jump)}
 // Phát từng câu thoại: người nói mấp máy miệng, chữ chạy dần trong bong bóng
 const plKey=()=>S.v+S.i+(S.st??'')+JSON.stringify(LN);
-function mount(){const key=plKey(),old=PL;
+const hud=()=>`${LN.length?btn('rep','Nghe lại','tl'):''}${btn('file','Hồ sơ','tl')}`;
+let SF=null; // ngăn kéo hồ sơ: null là chưa đụng tới
+const sc=()=>[...app.querySelectorAll('main>section,aside')].map(e=>e.scrollTop);
+function mount(ys,top){const m=app.querySelector('main'),x=m.querySelector('section');m.classList.toggle('big',!!x.querySelector('.doc,fieldset')||!LN.length&&!x.querySelector('.tabs')&&x.scrollHeight>app.firstChild.clientHeight*.55);
+ if(!top)app.querySelectorAll('main>section,aside').forEach((e,i)=>e.scrollTop=ys[i]||0);const key=plKey(),old=PL;
  if(!PL||PL.key!==key){let i=0;const was=old?old.L.map(String):[];while(i<LN.length-1&&was.includes(String(LN[i])))i++;PL={key,L:LN,i,n:0}}
  line(!old||!CAM)}
 function line(jump){clearTimeout(tk);const l=PL.L[PL.i];if(!l){frame(jump);return}
@@ -482,7 +522,7 @@ function line(jump){clearTimeout(tk);const l=PL.L[PL.i];if(!l){frame(jump);retur
  if(still.matches)PL.n=l[1].length;ink();frame(jump);requestAnimationFrame(()=>g?.classList.add('spk'));if(l[2])g?.classList.add(l[2]);type()}
 function ink(){const l=PL.L[PL.i],b=document.getElementById('bub');if(!b)return;b.children[1].textContent=l[1].slice(0,PL.n);b.children[2].textContent=l[1].slice(PL.n)}
 const busy=()=>!!PL&&PL.L.length>0&&(PL.i<PL.L.length-1||PL.n<PL.L[PL.i][1].length);
-function type(){clearTimeout(tk);const l=PL.L[PL.i],g=document.getElementById('p-'+l[0]),on=PL.n<l[1].length;g?.classList.toggle('talking',on);app.querySelector('main>section')?.classList.toggle('playing',busy());
+function type(){clearTimeout(tk);const l=PL.L[PL.i],g=document.getElementById('p-'+l[0]),on=PL.n<l[1].length;g?.classList.toggle('talking',on);const rp=document.getElementById('b-rep');if(rp)rp.textContent=busy()?'Bỏ qua':'Nghe lại';app.querySelector('main>section')?.classList.toggle('playing',busy());
  if(on){PL.n++;ink();tk=setTimeout(type,/[.!?…]/.test(l[1][PL.n-1])?170:/[,:;]/.test(l[1][PL.n-1])?90:24)}
  else if(PL.i<PL.L.length-1)tk=setTimeout(()=>{PL.i++;PL.n=0;line()},still.matches?2600:900)}
 function hush(){clearTimeout(tk);PL=null;LN=[]}
@@ -494,7 +534,7 @@ const btn=(a,t,c='go',v='')=>`<button id="b-${a}${v}" class="${c}" data-a="${a}"
 // ---------- Màn hình ----------
 const FACE={tp:{c:'#1d1a22',robe:1,hair:'#1c1412'},h1:{c:'#e9e4da',suit:1,hair:'#8d8781',g:1},ksv:{c:'#24452f',suit:1,hair:'#1c1412'},ls:{c:'#1d1a22',suit:1,f:1,hair:'#1c1412'},bc:CASES[0].bc,bh:CASES[0].bh,nc:CASES[0].nc};
 function home(){const sc=CASES.map((_,i)=>best[bk(i)]),done=sc.filter(x=>x!=null),nx=Math.max(0,sc.findIndex(x=>x==null)),r=ROLES[S.role];
-return `${stage('')}<div class="intro"><h1>Chủ tọa phiên tòa</h1>${modes()}<p>Chọn một vai trong phòng xử án của Tòa án giả định T-07. Mỗi vai có nhiệm vụ, thông tin và cách tính điểm riêng. Tên nhân vật được mã hóa: X là bị cáo, Y là bị hại, Z là nhân chứng.</p><p><b>${FIC}</b></p><div class="row">${btn('start','Vào vai '+r.n+': '+CASES[nx].name,'go',nx)}</div></div>
+return `<div class="hero">${stage('')}<h1>Chủ tọa phiên tòa</h1><div class="intro">${modes()}<p>Chọn một vai trong phòng xử án của Tòa án giả định T-07. Tên nhân vật được mã hóa: X là bị cáo, Y là bị hại, Z là nhân chứng.</p><p><b>${FIC}</b></p><div class="row">${btn('start','Vào vai '+r.n+': '+CASES[nx].name,'go',nx)}</div></div></div>
 <div class="cases"><h2>Chọn vai</h2><div class="roles">${Object.keys(ROLES).map(k=>`<button id="role-${k}" data-a="role" data-v="${k}" aria-pressed="${k===S.role}"><svg viewBox="-60 -42 120 104" aria-hidden="true">${man(0,0,1,FACE[k])}</svg><b>${ROLES[k].n}</b><span>${ROLES[k].d}</span></button>`).join('')}</div>
 <h2>Chọn vụ án cho vai ${r.n}</h2><ul>${CASES.map((c,i)=>`<li><button id="c${i}" data-a="start" data-v="${i}"><b>${c.name}</b><em>${sc[i]!=null?sc[i]+'/100':'Chưa chơi'}</em><span>${['bc','bh','nc'].includes(S.role)?'Bạn là '+c[S.role].n+'. ':''}${c.crime}. Độ khó: ${c.lv.toLowerCase()}</span></button></li>`).join('')}</ul>${done.length?`<p><b>Điểm trung bình vai ${r.n}: ${Math.round(done.reduce((a,b)=>a+b)/done.length)}/100</b> qua ${done.length} vụ.</p>`:''}
 <p class="fic">${FIC}</p><p class="small">Khung hình phạt được giản lược theo Bộ luật Hình sự 2015 (sửa đổi) để chơi và học, không phải tư vấn pháp lý.</p></div>`}
@@ -526,9 +566,9 @@ if(tp&&(S.ph===0||S.ph===2)){const L=S.ph?[...c.tl,'d',['bc','Lời sau cùng: '
  return x==='d'?['tp',decide(S.ph?1:0)]:[x[0],say(...x)+btn('next',S.ph&&S.k===3?'Vào phòng nghị án':'Tiếp tục')]}
 if(m==='hoi'){const q=S.cur!=null&&c.qs[S.cur],left=c.n-S.asked.length;
  if(q){const f=S.found.includes(S.cur);
-  return[q.w,say(S.role,q.q)+say(q.w,q.a)+(f&&/“([^”]+)”/.test(q.res)?say(q.w,q.res.match(/“([^”]+)”/)[1],'shock'):'')+(q.bad?'<div class="note badn"><b>Câu hỏi dẫn dắt, định kiến.</b> Người xét hỏi phải khách quan. Bạn bị trừ điểm điều hành.</div>':'')+(f?`<div class="note good"><b>Phát hiện mâu thuẫn!</b> ${q.res}</div>`:S.pick?'<div class="note">Chọn trong hồ sơ một chứng cứ mâu thuẫn với lời khai này.</div>':S.msg?`<div class="note badn">${S.msg}</div>`:'')+`<div class="row">${btn('back',left?'Hỏi tiếp':'Kết thúc câu này')}${!f&&!q.bad?btn('pick',S.pick?'Thôi, không đối chiếu':'Đối chiếu với chứng cứ','alt'):''}</div>`]}
- const G=['bc','bh','nc'];
- return[S.role,`<h2>${left?`Còn ${left} câu hỏi. Bạn muốn hỏi ai?`:'Đã hết lượt hỏi.'}</h2><p class="small">Nghe câu trả lời, rồi đối chiếu với hồ sơ nếu thấy vô lý. Bạn đã phát hiện ${S.found.length} mâu thuẫn. Đối chiếu sai mất điểm.</p>`+G.map(w=>`<div class="list"><h3 class="who">${pic(w)}${NAME(w)}</h3>${c.qs.map((q,i)=>q.w===w?`<button id="q${i}" class="alt" data-a="ask" data-v="${i}" ${!left&&!S.asked.includes(i)?'disabled':''}>${S.asked.includes(i)?'Đã hỏi: ':''}${q.q}</button>`:'').join('')}</div>`).join('')+btn('next',tp?'Kết thúc xét hỏi, sang tranh luận':'Kết thúc xét hỏi')]}
+  return[q.w,say(S.role,q.q)+say(q.w,q.a)+(f&&/“([^”]+)”/.test(q.res)?say(q.w,q.res.match(/“([^”]+)”/)[1],'shock'):'')+(q.bad?'<div class="note badn"><b>Câu hỏi dẫn dắt, định kiến.</b> Người xét hỏi phải khách quan. Bạn bị trừ điểm điều hành.</div>':'')+(f?`<div class="note good"><b>Phát hiện mâu thuẫn!</b> ${q.res}</div>`:S.msg?`<div class="note badn">${S.msg}</div>`:'')+`<div class="row">${btn('back',left?'Hỏi tiếp':'Kết thúc câu này')}${!f&&!q.bad?btn('pick',S.pick?'Thôi, không đối chiếu':'Đối chiếu với chứng cứ','alt'):''}</div>`]}
+ const G=['bc','bh','nc'],tab=S.tab||'bc';
+ return[S.role,`<h2>${left?`Còn ${left} câu hỏi. Bạn muốn hỏi ai?`:'Đã hết lượt hỏi.'}</h2><p class="small">Đã phát hiện ${S.found.length} mâu thuẫn. Đối chiếu sai mất điểm.</p>`+`<div class="tabs" role="group" aria-label="Chọn người để hỏi">${G.map(w=>`<button id="tab-${w}" data-a="tab" data-v="${w}" aria-pressed="${w===tab}">${pic(w)}${NAME(w)}</button>`).join('')}</div><div class="list">${c.qs.map((q,i)=>q.w===tab?`<button id="q${i}" class="alt" data-a="ask" data-v="${i}" ${!left&&!S.asked.includes(i)?'disabled':''}>${S.asked.includes(i)?'Đã hỏi: ':''}${q.q}</button>`:'').join('')}</div>`+btn('next',tp?'Kết thúc xét hỏi, sang tranh luận':'Kết thúc xét hỏi')]}
 if(m==='form'){const x=chg(),ls=S.role==='ls',its=c.it.map((t,i)=>[t,i]).filter(([t])=>!ls||!t[0].startsWith('Tăng nặng'));
  if(S.vote)return['h1',S.vote.map((v,i)=>say(i?'h2':'h1',v)).join('')+`<p class="small">Hội thẩm biểu quyết trước, Thẩm phán biểu quyết sau cùng. Hội đồng quyết định theo đa số.</p><div class="row">${btn('final','Tuyên án')}${btn('edit','Xem xét lại','alt')}</div>`];
  const r=S.pt&&LIM[S.pt];
@@ -565,8 +605,8 @@ function draw(top){LN=[];
  if(S.v==='room')return drawRoom(top);
  if(S.v==='group'){hush();app.innerHTML=group();rooms();frame(1);if(top)scrollTo(0,0);return}
  if(S.v==='home'){const id=document.activeElement?.id;hush();app.innerHTML=home();frame(1);if(!top&&id)document.getElementById(id)?.focus({preventScroll:true})}
- else{const c=C(),[who,h]=body(),id=document.activeElement?.id,open=[...app.querySelectorAll('details[open]')].map(d=>d.id);
- app.innerHTML=`<header>${'<button id="hm" data-a="home">Chủ tọa phiên tòa</button>'}<span>${c.name}. Vai: ${ROLES[S.role].n}</span><ol class="steps">${PH.map((p,i)=>`<li class="${i===phase()?'on':''}" ${i===phase()?'aria-current="step"':''}>${p}</li>`).join('')}</ol></header>${stage(who)}<main><section>${h}</section><aside><h2>Hồ sơ vụ án</h2><p class="small">Bị cáo ${c.bc.n}, ${c.bc.a} tuổi. ${c.crime}.</p><p class="small">${FIC}</p>${c.ev.map(e=>`<details id="e-${e[0]}" ${S.pick||open.includes('e-'+e[0])?'open':''}><summary>${e[1]}</summary><p>${e[2]}</p>${S.pick?`<button id="pk-${e[0]}" class="pick" data-a="ev" data-v="${e[0]}">Dùng chứng cứ này</button>`:''}</details>`).join('')}</aside></main>`;mount();
+ else{const c=C(),[who,h]=body(),id=document.activeElement?.id,open=[...app.querySelectorAll('details[open]')].map(d=>d.id),old=sc();
+ app.innerHTML=`<div class="game"><header><button id="hm" data-a="home">Thoát</button><span class="cn">${c.name}. Vai: ${ROLES[S.role].n}</span><ol class="steps">${PH.map((p,i)=>`<li class="${i===phase()?'on':''}" ${i===phase()?'aria-current="step"':''}>${p}</li>`).join('')}</ol>${hud()}</header>${stage(who)}<main><section>${h}</section><aside ${S.pick||SF?'':'hidden'}>${`<button id="b-close" class="alt x" data-a="${S.pick?'pick':'file'}">Đóng</button>`}${S.pick?`<p class="note">Chọn một chứng cứ mâu thuẫn với lời khai: “${c.qs[S.cur].a}”</p>`:''}<h2>Hồ sơ vụ án</h2><p class="small">Bị cáo ${c.bc.n}, ${c.bc.a} tuổi. ${c.crime}.</p><p class="small">${FIC}</p>${c.ev.map(e=>`<details id="e-${e[0]}" ${S.pick||open.includes('e-'+e[0])?'open':''}><summary>${e[1]}</summary><p>${e[2]}</p>${S.pick?`<button id="pk-${e[0]}" class="pick" data-a="ev" data-v="${e[0]}">Dùng chứng cứ này</button>`:''}</details>`).join('')}</aside></main></div>`;mount(old,top);
  const el=!top&&id&&document.getElementById(id);if(el)el.focus({preventScroll:true})}
  if(top)scrollTo(0,0)}
 // ---------- Chơi theo nhóm ----------
@@ -704,7 +744,7 @@ function onPeers(){if(S.v==='group')rooms();if(!N||N.mode!=='net')return;
    if([N.cid,...members().map(p=>String(p.presence.c))].sort()[0]===N.cid){N.host=true;const g=structuredClone(G);g.e++;commit(g)}},5000);
  const s=N.host+online2();if(s!==sig){sig=s;draw()}}
 const online2=()=>G?online().sort().join():'';
-function goRoom(){S={v:'room',role:null,i:G?.i??0,nick:S.nick};if(N.mode==='net')R.presence({g:N.code,c:N.cid,n:N.nick,a:null,G:N.host?G:null}).catch(()=>{});keep();draw(1)}
+function goRoom(){SF=null;S={v:'room',role:null,i:G?.i??0,nick:S.nick};if(N.mode==='net')R.presence({g:N.code,c:N.cid,n:N.nick,a:null,G:N.host?G:null}).catch(()=>{});keep();draw(1)}
 function leave(){if(N?.mode==='net')R?.presence({g:null,c:null,n:null,a:null,G:null}).catch(()=>{});if(R){R.close();R=null}netMsg='';clearTimeout(lostT);lostT=0;N=G=null;seen={};keep()}
 async function resume(){let d;try{d=JSON.parse(sessionStorage.getItem(SK))}catch{}
  if(!d?.N||d.G&&!okG(d.G))return;
@@ -712,7 +752,7 @@ async function resume(){let d;try{d=JSON.parse(sessionStorage.getItem(SK))}catch
  if(N||S.v==='play')return;N=d.N;G=d.G;if(N.host)G.e++;goRoom();if(N.mode==='net')onPeers()}
 // ----- giao diện nhóm -----
 const modes=()=>`<div class="modes" role="group" aria-label="Chế độ chơi"><button id="m-solo" data-a="solo" aria-pressed="${S.v==='home'}"><b>Chơi cá nhân</b><span>Một mình, chọn vai và vụ án</span></button><button id="m-group" data-a="group" aria-pressed="${S.v==='group'}"><b>Chơi theo nhóm</b><span>2 đến 7 người trong một phiên tòa</span></button></div>`;
-function group(){return `${stage('')}<div class="intro"><h1>Chủ tọa phiên tòa</h1>${modes()}</div><div class="cases"><div class="gcols">
+function group(){return `<div class="hero">${stage('')}<h1>Chủ tọa phiên tòa</h1><div class="intro">${modes()}</div></div><div class="cases"><div class="gcols">
 <div class="panel"><h2>Mỗi người một máy</h2><p>Tạo phòng rồi gửi link hoặc mã phòng cho bạn bè. Không ai cần tài khoản.</p><label class="fld" for="nick">Biệt danh của bạn<input type="text" id="nick" maxlength="20" autocomplete="off" value="${esc(S.nick||'')}"></label><div id="rooms" aria-live="polite"></div>
 <label class="fld" for="code">Có mã phòng? Nhập vào đây<input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ví dụ: K7M2QD" value="${esc(S.code||'')}"></label><button id="jn" class="${S.code?'go':'alt'}" data-a="jn">Vào phòng</button><button id="mk" class="${S.code?'alt':'go'}" data-a="mk">Tạo phòng mới</button>
 <p class="small">Các máy nối trực tiếp với nhau qua dịch vụ PeerJS. Chỉ dùng biệt danh, và chỉ gửi mã phòng cho người bạn quen.</p></div>
@@ -750,9 +790,9 @@ function roomBody(){const g=G,me=N.cid,H=N.host,loc=N.mode==='local',c=CASES[g.i
 function drawRoom(top){
  if(!G){app.innerHTML=`<header><button id="hm" data-a="gleave">Rời phòng</button></header><main><section><h2>${N.gone?'Không tìm thấy phòng này':'Đang vào phòng…'}</h2>${N.gone?'<p>Chủ phòng có thể đã đóng game.</p>'+btn('gleave','Về danh sách phòng'):''}</section></main>`;return}
  const loc=N.mode==='local';S.i=G.i;S.role=loc?(G.ph==='play'&&G.seat[STEPS[G.st].w]?STEPS[G.st].w:null):Object.keys(G.seat).find(r=>G.seat[r]===N.cid)||null;
- const c=C(),[who,h]=roomBody(),id=document.activeElement?.id,open=[...app.querySelectorAll('details[open]')].map(d=>d.id),k=!loc&&G.ph==='play'&&S.role&&PLAY[G.i].know[S.role],on=online(),ph=G.ph==='lobby'?-1:G.ph==='end'?4:gph(G.st);
+ const c=C(),[who,h]=roomBody(),id=document.activeElement?.id,open=[...app.querySelectorAll('details[open]')].map(d=>d.id),k=!loc&&G.ph==='play'&&S.role&&PLAY[G.i].know[S.role],on=online(),old=sc(),ph=G.ph==='lobby'?-1:G.ph==='end'?4:gph(G.st);
  const free=!loc&&!S.role&&G.ph==='play';
- app.innerHTML=`<header><button id="hm" data-a="gleave">Rời phòng</button><span>${loc?'Chung một máy':'Phòng '+esc(N.code)}. ${c.name}</span><ol class="steps">${PH.map((p,i)=>`<li class="${i===ph?'on':''}">${p}</li>`).join('')}</ol></header>${stage(who)}<main><section>${netMsg&&!loc?`<p class="note badn nm">${netMsg}</p>`:''}${h}</section><aside>${k?`<div class="note"><h3>Chỉ bạn biết</h3><p>${k}</p></div>`:''}<h2>Người chơi</h2><ul class="ppl">${Object.keys(ROLES).map(r=>{const s=G.seat[r];return `<li><span>${ROLES[r].n}: <b>${nameOf(r)}</b>${s&&!on.includes(s)?' (mất kết nối)':''}</span>${s?`<b>${Number(G.sc[s])||0}</b>`:free?`<button id="tk-${r}" class="alt" data-a="seat" data-v="${r}">Nhận vai</button>`:''}</li>`}).join('')}${on.filter(x=>!Object.values(G.seat).includes(x)).map(x=>`<li><span>${G.ph==='lobby'?'Chưa chọn vai':'Người xem'}: <b>${esc(G.nm[x]||'Khách')}</b></span></li>`).join('')}</ul><h2>Hồ sơ vụ án</h2><p class="small">Bị cáo ${c.bc.n}, ${c.bc.a} tuổi. ${c.crime}.</p><p class="small">${FIC}</p>${G.ph==='lobby'?'<p>Hồ sơ mở khi phiên tòa bắt đầu.</p>':c.ev.map(e=>`<details id="e-${e[0]}" ${open.includes('e-'+e[0])?'open':''}><summary>${e[1]}</summary><p>${e[2]}</p></details>`).join('')}</aside></main>`;mount();
+ app.innerHTML=`<div class="game"><header><button id="hm" data-a="gleave">Rời phòng</button><span class="cn">${loc?'Chung một máy':'Phòng '+esc(N.code)}. ${c.name}</span><ol class="steps">${PH.map((p,i)=>`<li class="${i===ph?'on':''}">${p}</li>`).join('')}</ol>${hud()}</header>${stage(who)}<main><section>${netMsg&&!loc?`<p class="note badn nm">${netMsg}</p>`:''}${h}</section><aside ${SF??(free)?'':'hidden'}><button id="b-close" class="alt x" data-a="file">Đóng</button>${k?`<div class="note"><h3>Chỉ bạn biết</h3><p>${k}</p></div>`:''}<h2>Người chơi</h2><ul class="ppl">${Object.keys(ROLES).map(r=>{const s=G.seat[r];return `<li><span>${ROLES[r].n}: <b>${nameOf(r)}</b>${s&&!on.includes(s)?' (mất kết nối)':''}</span>${s?`<b>${Number(G.sc[s])||0}</b>`:free?`<button id="tk-${r}" class="alt" data-a="seat" data-v="${r}">Nhận vai</button>`:''}</li>`}).join('')}${on.filter(x=>!Object.values(G.seat).includes(x)).map(x=>`<li><span>${G.ph==='lobby'?'Chưa chọn vai':'Người xem'}: <b>${esc(G.nm[x]||'Khách')}</b></span></li>`).join('')}</ul><h2>Hồ sơ vụ án</h2><p class="small">Bị cáo ${c.bc.n}, ${c.bc.a} tuổi. ${c.crime}.</p><p class="small">${FIC}</p>${G.ph==='lobby'?'<p>Hồ sơ mở khi phiên tòa bắt đầu.</p>':c.ev.map(e=>`<details id="e-${e[0]}" ${open.includes('e-'+e[0])?'open':''}><summary>${e[1]}</summary><p>${e[2]}</p></details>`).join('')}</aside></main></div>`;mount(old,top);
  const el=!top&&id&&document.getElementById(id);if(el)el.focus({preventScroll:true});if(top)scrollTo(0,0)}
 const GA={
  solo(){S={v:'home',role:S.role||'tp',nick:S.nick,ln:S.ln};draw()},group(){S={v:'group',role:'tp',nick:S.nick,ln:S.ln};draw();connect()},
@@ -765,17 +805,19 @@ const GA={
  gp(v){send('pick',+v)},gpen(){send('pick',[N.pt,N.am])},gun(){N.un=G.st;draw()},gv(v){const [a,b]=v.split(':');b==null?send('vote',+a):send('vote',+b,a)}};
 const save=s=>{const k=bk(S.i);best[k]=Math.max(best[k]??0,s);try{localStorage.setItem(KEY,JSON.stringify(best))}catch{}};
 const A={
- spk(){if(!PL||!busy())return;const l=PL.L[PL.i];if(PL.n<l[1].length){PL.n=l[1].length;ink();type()}else{PL.i++;PL.n=0;line()}},rep(){if(PL?.L.length){PL.i=0;PL.n=0;line()}},
- home(){S={v:'home',role:S.role,nick:S.nick,ln:S.ln};draw(1)},start(v){SEEN={};PL=null;S=fresh(+v,S.role);draw(1)},role(v){S.role=v;draw()},rd(v){S.rd[+kd()[1]]=+v;draw(1)},
+ tab(v){S.tab=v;draw()},file(){SF=app.querySelector('aside').hidden;draw();document.getElementById(SF?'b-close':'b-file')?.focus()},
+ spk(){if(!PL)return;if(!busy()){if(PL.L.length)(document.getElementById('b-next')||document.getElementById('b-gnext'))?.click();return}const l=PL.L[PL.i];if(PL.n<l[1].length){PL.n=l[1].length;ink();type()}else{PL.i++;PL.n=0;line()}},rep(){if(busy())return A.spk();if(PL?.L.length){PL.i=0;PL.n=0;line()}},
+ home(){S={v:'home',role:S.role,nick:S.nick,ln:S.ln};draw(1)},start(v){SEEN={};PL=null;SF=null;S=fresh(+v,S.role);draw(1)},role(v){S.role=v;draw()},rd(v){S.rd[+kd()[1]]=+v;draw(1)},
  next(){if(S.role!=='tp'){S.st++;S.cur=null;S.pick=false;if(kd()==='end')save(grade2().sum)}else if(S.ph===1){S.ph=2;S.k=0}else{S.k++;if(S.ph===0&&S.k>2)S.ph=1;if(S.ph===2&&S.k>3)S.ph=3}draw(1)},
  dec(v){S.d[S.ph?1:0]=+v;draw(1)},
  ask(v){v=+v;if(!S.asked.includes(v))S.asked.push(v);S.cur=v;S.pick=false;S.msg=null;draw(1)},
  back(){S.cur=null;S.pick=false;draw(1)},
- pick(){S.pick=!S.pick;S.msg=null;draw();if(S.pick&&innerWidth<=820)app.querySelector('aside').scrollIntoView()},
+ pick(){S.pick=!S.pick;S.msg=null;draw()},
  ev(v){const q=C().qs[S.cur];S.pick=false;if(q.lie===v)S.found.push(S.cur);else{S.miss++;S.msg='Chứng cứ này không mâu thuẫn với lời khai. Bạn bị trừ 3 điểm.'}draw(1)},
  vote(){if(S.role!=='tp')return A.next();S.vote=vote();draw(1)},edit(){S.vote=null;draw(1)},
  final(){S.ph=4;save(grade().sum);draw(1)}};
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)(A[b.dataset.a]||GA[b.dataset.a])(b.dataset.v)});
+addEventListener('keydown',e=>{const f=document.activeElement;if(e.key==='Escape'&&app.querySelector('aside:not([hidden])'))document.getElementById('b-close').click();else if((e.key===' '||e.key==='Enter')&&(!f||f===document.body)&&PL?.L.length){e.preventDefault();A.spk()}});
+app.addEventListener('click',e=>{const pp=e.target.closest('#p-bc,#p-bh,#p-nc');if(pp&&app.querySelector('.tabs'))return A.tab(pp.id.slice(2));const b=e.target.closest('[data-a]');if(b&&!b.disabled)(A[b.dataset.a]||GA[b.dataset.a])(b.dataset.v)});
 app.addEventListener('change',e=>{const t=e.target;if(t.name==='gpt'){N.pt=t.value;draw();return}if(t.name==='ch')S.ch=t.value;else if(t.name==='it'){const i=+t.value;S.it=t.checked?[...S.it,i]:S.it.filter(x=>x!==i)}else if(t.name==='pt'){S.pt=t.value;const r=LIM[S.pt];S.amt=Math.min(r[1],Math.max(r[0],S.amt))}else return;draw()});
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='nick')S.nick=t.value;else if(t.id==='code')S.code=t.value;else if(t.id.startsWith('ln-'))(S.ln??={})[t.id.slice(3)]=t.value;else if(t.id==='gamt'){N.am=+t.value;document.getElementById('gout').textContent=amt(N.pt,N.am)}
 if(e.target.id==='amt'){S.amt=+e.target.value;document.getElementById('out').textContent=amt(S.pt,S.amt)}});
